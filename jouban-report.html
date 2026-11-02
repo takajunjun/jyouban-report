@@ -5,9 +5,8 @@
 <title>上番報告</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --ink: #16324F;
@@ -983,17 +982,21 @@
   .name-list { container-type: inline-size; }
   .name-row {
     display: grid;
+    grid-template-columns: 16px minmax(0, 1.75fr) minmax(0, 0.72fr) minmax(0, 1.42fr) 34px;
+    gap: 4px;
     grid-template-columns: 4.2cqw minmax(0, 1.75fr) minmax(0, 0.72fr) minmax(0, 1.42fr) 10.5cqw;
     gap: 1.3cqw;
     align-items: center;
   }
-  .name-num { grid-column: 1; width: auto; font-size: 3.4cqw; text-align: left; }
+  .name-num { grid-column: 1; width: auto; font-size: 0.85rem; font-size: 3.4cqw; text-align: left; }
   .name-row input, .name-row select { box-sizing: border-box; }
   .name-row input {
     grid-column: 2;
     width: 100%;
     max-width: none;
     min-width: 0;
+    font-size: 1.1rem;
+    padding: 9px 6px;
     font-size: min(1.3rem, 5.6cqw);
     padding: 2.8cqw 1.6cqw;
   }
@@ -1003,15 +1006,17 @@
     background-image: var(--chevron);
     background-repeat: no-repeat;
     background-position: right 2px center;
-    background-size: 3.2cqw;
+    background-size: 11px;
     min-width: 0;
     width: 100%;
     margin: 0;
+    padding: 9px 12px 9px 4px;
+    background-size: 3.2cqw;
     padding: 2.8cqw 3.4cqw 2.8cqw 1.2cqw;
     text-overflow: clip;
   }
-  .name-row .name-tag { grid-column: 3; width: 100%; font-size: min(1.15rem, 4.7cqw); }
-  .name-row .name-health { grid-column: 4; width: 100%; font-size: min(1rem, 4.1cqw); }
+  .name-row .name-tag { grid-column: 3; width: 100%; font-size: 1rem; font-size: min(1.15rem, 4.7cqw); }
+  .name-row .name-health { grid-column: 4; width: 100%; font-size: 0.8rem; font-size: min(1rem, 4.1cqw); }
   .name-remove {
     grid-column: 5;
     width: 100%;
@@ -1022,7 +1027,7 @@
     color: var(--warn);
     background: var(--warn-tint);
   }
-  .name-remove svg { width: 5cqw; height: 5cqw; stroke-width: 2.6; }
+  .name-remove svg { width: 16px; height: 16px; stroke-width: 2.6; width: 5cqw; height: 5cqw; }
   @media (max-width: 420px) { section.card { padding-left: 10px; padding-right: 10px; } }
 
   /* 画面幅に余裕があるときは、名前バーを最長の名前に合わせた幅にして右側にまとめる */
@@ -1085,7 +1090,18 @@
     </div>
 
     <div class="notice-item">
-      <p class="notice-item-title"><span class="notice-new">NEW</span>年末調整の用紙提出のお願い</p>
+      <p class="notice-item-title"><span class="notice-new">NEW</span>私有車両のスタッドレスタイヤ交換のお願い</p>
+      <p class="notice-deadline"><span class="dl-label">期限</span>11月30日まで</p>
+      <ul class="notice-points">
+        <li>今年は暖冬傾向ですが、11月中旬から夜間は<b>放射冷却</b>で気温が下がり、路面に<b>霜</b>が降りる可能性があります</li>
+        <li>ノーマルタイヤでは簡単にスリップしてしまいます。可能であれば<b>早めの交換</b>をお願いします</li>
+        <li>低気温の日は、<b>速度を落とし</b>、慎重に運転してください</li>
+      </ul>
+      <p class="notice-note"><span class="nt-label">注意点</span><b>カーブ、橋の上、トンネルの出入口</b></p>
+    </div>
+
+    <div class="notice-item">
+      <p class="notice-item-title">年末調整の用紙提出のお願い</p>
       <p class="notice-deadline"><span class="dl-label">期限</span>11月20日まで</p>
       <ol class="notice-points num">
         <li>来週を目途に、専用の用紙を配布します</li>
