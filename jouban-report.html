@@ -902,6 +902,18 @@
     margin-top: 4px;
   }
 
+  .send-warn {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--warn);
+    line-height: 1.55;
+    background: var(--warn-tint);
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin: 10px 0 0;
+  }
+
   .sendbar {
     position: sticky;
     bottom: 12px;
@@ -1183,7 +1195,7 @@
     <span class="step-line" aria-hidden="true"></span>
     <div class="step" role="listitem"><span class="circle">3</span><span class="step-label">報告文を確認・修正する</span></div>
     <span class="step-line" aria-hidden="true"></span>
-    <div class="step" role="listitem"><span class="circle">4</span><span class="step-label">送信する</span></div>
+    <div class="step" role="listitem"><span class="circle">4</span><span class="step-label">メールアプリで送信する</span></div>
   </div>
 
   <div class="grid">
@@ -1275,8 +1287,8 @@
       <div class="card-head" style="margin-top:22px;">
         <span class="ch-icon"><svg viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></span>
         <div>
-          <p class="ch-title">4. 送信する</p>
-          <p class="ch-desc">宛先を選択し、メールを送信してください。</p>
+          <p class="ch-title">4. メールアプリで送信する</p>
+          <p class="ch-desc">宛先を選んでボタンを押すとメールアプリが開きます。アプリ側で送信して、初めて報告が完了します。</p>
         </div>
       </div>
       <div class="field">
@@ -1286,13 +1298,14 @@
           <option value="jun2010takahata17@gmail.com">緊急連絡先（高畑私用）</option>
         </select>
       </div>
+      <p class="send-warn">※このボタンを押しただけでは送信されません。このあと開くメールアプリで、必ず「送信」を押してください。</p>
       <div class="sendbar">
         <a class="send-btn" id="sendBtn" href="mailto:">
           <svg viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
-          メール送信画面へ
+          メールアプリを開く
         </a>
       </div>
-      <p class="hint">「メール送信画面へ」を押すと、お使いのメールアプリが開き、宛先・件名・本文が入力された状態になります。開かない場合は、パソコン・スマホ側で既定のメールアプリが設定されているかご確認ください。</p>
+      <p class="hint">「メールアプリを開く」を押すと、お使いのメールアプリが開き、宛先・件名・本文が入力された状態になります。<strong>開いたメールアプリで内容を確認して、必ず「送信」を押してください。送信を押すまで報告は完了しません。</strong>開かない場合は、パソコン・スマホ側で既定のメールアプリが設定されているかご確認ください。</p>
     </section>
   </div>
 
