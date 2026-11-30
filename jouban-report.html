@@ -714,6 +714,173 @@
   #fluNameOtherField { display: none; }
   #fluNameOtherField.show { display: grid; }
 
+  /* ===== kyumi demo ===== */
+  .demo-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #5C3A00;
+    background: #FFD166;
+    border-radius: 999px;
+    padding: 4px 12px;
+    letter-spacing: 0.02em;
+  }
+
+  #kyumiPanel { display: none; }
+  #kyumiPanel.show { display: grid; }
+
+  #kyumiNameOtherField { display: none; }
+  #kyumiNameOtherField.show { display: grid; }
+
+  #normalSiteField.kyumi-off, #normalNamesField.kyumi-off { display: none; }
+
+  #kyumiSiteInput, #kyumiNameSelect, .ky-sel-cond, .ky-sel-member {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: var(--chevron);
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-size: 16px;
+    padding-right: 36px;
+  }
+
+  .ky-cal-box {
+    background: var(--surface-sunken);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .ky-cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ky-cal-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .ky-nav-btn {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 9px 14px;
+    min-height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .ky-nav-btn:hover { border-color: var(--accent); }
+  .ky-nav-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+  .ky-dow-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 4px;
+  }
+
+  .ky-dow {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    padding: 4px 0;
+  }
+  .ky-dow.sun { color: var(--warn); }
+  .ky-dow.sat { color: var(--accent); }
+
+  .ky-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .ky-day {
+    font-family: inherit;
+    min-height: 54px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 2px 4px;
+    gap: 1px;
+  }
+  .ky-day.empty {
+    border: none;
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+  }
+  .ky-day .ky-dnum { font-size: 1rem; font-weight: 700; line-height: 1.15; }
+  .ky-day.sun .ky-dnum { color: var(--warn); }
+  .ky-day.sat .ky-dnum { color: var(--accent); }
+  .ky-day .ky-hol { font-size: 0.58rem; color: var(--warn); line-height: 1.1; }
+  .ky-day .ky-cond {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 1px 7px;
+    line-height: 1.5;
+  }
+  .ky-day.sel {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .ky-sel-list { display: grid; gap: 8px; }
+
+  .ky-sel-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--surface-sunken);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+
+  .ky-sel-date {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+    flex: none;
+    min-width: 106px;
+  }
+
+  .ky-sel-row .ky-sel-cond { flex: 1 1 170px; width: auto; }
+
+  .ky-sel-row .ky-sel-member { flex: 1 1 130px; width: auto; }
+
+  .ky-sel-del {
+    font-family: inherit;
+    flex: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--warn);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+    min-height: 40px;
+    cursor: pointer;
+  }
+
+
   .name-list {
     display: grid;
     gap: 8px;
@@ -1088,6 +1255,7 @@
     <div class="hero-title-row">
       <h1>上番報告</h1>
       <span class="safety-msg">今日も一日ご安全に</span>
+      
     </div>
     <p class="lede">現場到着時に、その場でテンプレートを選んで報告文を作成し、メールで送信します。</p>
     <svg class="hero-waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
@@ -1194,7 +1362,46 @@
           <p class="ch-desc">現場情報と隊員情報を入力してください。</p>
         </div>
       </div>
-      <div class="field two">
+      <div id="kyumiPanel">
+        <div class="field">
+          <label for="kyumiSiteInput">現場名</label>
+          <select id="kyumiSiteInput">
+            <option value="益田市役所本庁">益田市役所本庁</option>
+            <option value="美都分庁舎">美都分庁舎</option>
+          </select>
+          <p class="hint">休み希望は市役所・美都分庁舎の方が対象です。</p>
+        </div>
+        <div class="field">
+          <label for="kyumiNameSelect">報告する方のお名前</label>
+          <select id="kyumiNameSelect"></select>
+          <p class="hint">選んだ日にはこの名前が入ります。一覧で日ごとにメンバーを変更できます。</p>
+        </div>
+        <div class="field" id="kyumiNameOtherField">
+          <label for="kyumiNameOtherInput">お名前（直接入力）</label>
+          <input id="kyumiNameOtherInput" type="text" placeholder="例）山田 太郎" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>休み希望日</label>
+          <div class="ky-cal-box">
+            <div class="ky-cal-nav">
+              <button type="button" class="ky-nav-btn" id="kyumiPrevBtn">&#9664; 前の月</button>
+              <span class="ky-cal-title" id="kyumiCalTitle"></span>
+              <button type="button" class="ky-nav-btn" id="kyumiNextBtn">次の月 &#9654;</button>
+            </div>
+            <div id="kyumiCal" role="group" aria-label="休み希望カレンダー"></div>
+            <p class="hint">日付をタップすると選択できます。もう一度タップすると取り消します。条件とメンバーは、下の「選択した日」で日ごとに変更できます。</p>
+          </div>
+        </div>
+        <div class="field">
+          <label>選択した日</label>
+          <div class="ky-sel-list" id="kyumiSelList"></div>
+        </div>
+        <div class="field">
+          <label for="kyumiRemarksInput">備考（任意）</label>
+          <textarea id="kyumiRemarksInput" rows="2" placeholder="例）有給は2日まで、など"></textarea>
+        </div>
+      </div>
+      <div class="field two" id="normalSiteField">
         <div>
           <label for="siteInput">現場名</label>
           <select id="siteInput">
@@ -1217,7 +1424,7 @@
           <select id="prevOffDutyInput"></select>
         </div>
       </div>
-      <div class="field">
+      <div class="field" id="normalNamesField">
         <div class="name-header" id="namesLabel">
           <span class="nh-num"></span>
           <span class="nh-name">氏名</span>
@@ -1273,6 +1480,7 @@
         <label for="toInput">宛先</label>
         <select id="toInput">
           <option value="masuda2021kigyokeibi@gmail.com">益田支店（通常の報告先）</option>
+          <option value="takahata@kigyokeibi.jp">高畑（勤務表作成）</option>
           <option value="jun2010takahata17@gmail.com">緊急連絡先（高畑私用）</option>
         </select>
       </div>
@@ -1338,6 +1546,16 @@
           '【特記事項】\n' + (f.remarks || '（未記入）') + '\n\n' +
           '隊員：\n' + (f.names || '（未記入）');
       }
+    },
+    {
+      id: 'kyumi',
+      name: '翌月休み希望送信（市役所・美都）',
+      desc: '翌月の休み希望をカレンダーで選んで勤務表作成者へ送信',
+      status: { label: '休み希望', tone: 'ok' },
+      icon: '<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 15l2 2 4-4"/>',
+      needsRemarks: false,
+      subject: function (f) { return kyumiSubjectText(); },
+      body: function (f) { return kyumiBodyText(); }
     }
   ];
 
@@ -1365,6 +1583,19 @@
     fluNameOtherField: document.getElementById('fluNameOtherField'),
     fluNameOther: document.getElementById('fluNameOtherInput'),
     fluReportBtn: document.getElementById('fluReportBtn'),
+    kyumiPanel: document.getElementById('kyumiPanel'),
+    normalSiteField: document.getElementById('normalSiteField'),
+    normalNamesField: document.getElementById('normalNamesField'),
+    kyumiSite: document.getElementById('kyumiSiteInput'),
+    kyumiNameSelect: document.getElementById('kyumiNameSelect'),
+    kyumiNameOtherField: document.getElementById('kyumiNameOtherField'),
+    kyumiNameOther: document.getElementById('kyumiNameOtherInput'),
+    kyumiCalTitle: document.getElementById('kyumiCalTitle'),
+    kyumiCal: document.getElementById('kyumiCal'),
+    kyumiPrev: document.getElementById('kyumiPrevBtn'),
+    kyumiNext: document.getElementById('kyumiNextBtn'),
+    kyumiSelList: document.getElementById('kyumiSelList'),
+    kyumiRemarks: document.getElementById('kyumiRemarksInput'),
     clock: document.getElementById('clock')
   };
 
@@ -1515,6 +1746,7 @@
         state.tplId = btn.getAttribute('data-id');
         state.bodyDirty = false;
         state.subjectDirty = false;
+        applyTplMode();
         regenerate();
       });
     });
@@ -1705,6 +1937,304 @@
       }).join('');
   }
 
+  /* ===== kyumi (day-off requests) ===== */
+  var KYUMI_SITES = ['益田市役所本庁', '美都分庁舎'];
+  var KYUMI_TO = 'takahata@kigyokeibi.jp';
+  var KYUMI_DEFAULT_TO = 'masuda2021kigyokeibi@gmail.com';
+  var KYUMI_CONDS = [
+    { id: 'full', label: '全日休み', short: '全休' },
+    { id: 'night', label: '夜のみ可（日勤不可）', short: '夜可' },
+    { id: 'day', label: '昼のみ可（夜勤不可）', short: '昼可' },
+    { id: 'paid', label: '有給希望', short: '有給' }
+  ];
+  var KYUMI_HOLIDAYS = {
+    '2027-01-01': '元日',
+    '2027-01-11': '成人の日',
+    '2027-02-11': '建国記念の日',
+    '2027-02-23': '天皇誕生日',
+    '2027-03-20': '春分の日'
+  };
+  var KYUMI_DOW = ['日', '月', '火', '水', '木', '金', '土'];
+
+  var kyumiSel = {};
+  var kyumiView = null;
+  var kyumiActive = false;
+  var kyumiPrevSite = null;
+  var kyumiSiteVal = null;
+
+  function kyumiCond(id) {
+    return KYUMI_CONDS.filter(function (c) { return c.id === id; })[0] || KYUMI_CONDS[0];
+  }
+
+  function kyumiDateKey(y, m, d) {
+    return y + '-' + pad(m + 1) + '-' + pad(d);
+  }
+
+  function kyumiSortedKeys() {
+    return Object.keys(kyumiSel).sort();
+  }
+
+  function kyumiBaseDate() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth() + 1, 1);
+  }
+
+  function kyumiMinIndex() {
+    var b = kyumiBaseDate();
+    return b.getFullYear() * 12 + b.getMonth();
+  }
+
+  function kyumiInitialView() {
+    var b = kyumiBaseDate();
+    return { y: b.getFullYear(), m: b.getMonth() };
+  }
+
+  function kyumiSiteValue() {
+    return els.kyumiSite.value || KYUMI_SITES[0];
+  }
+
+  function kyumiNameValue() {
+    var v = els.kyumiNameSelect.value;
+    if (v === '__other__') return els.kyumiNameOther.value.trim();
+    return (v || '').trim();
+  }
+
+  function kyumiEscapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function kyumiMemberOptions(current) {
+    var roster = ROSTERS[kyumiSiteValue()] || [];
+    var html = '<option value=""' + (current ? '' : ' selected') + '>選択してください</option>';
+    roster.forEach(function (n) {
+      html += '<option value="' + kyumiEscapeHtml(n) + '"' + (current === n ? ' selected' : '') + '>' + kyumiEscapeHtml(n) + '</option>';
+    });
+    if (current && roster.indexOf(current) < 0) {
+      html += '<option value="' + kyumiEscapeHtml(current) + '" selected>' + kyumiEscapeHtml(current) + '</option>';
+    }
+    return html;
+  }
+
+  function kyumiMembersInUse() {
+    var roster = ROSTERS[kyumiSiteValue()] || [];
+    var seen = {};
+    var order = [];
+    kyumiSortedKeys().forEach(function (k) {
+      var m = (kyumiSel[k] && kyumiSel[k].member) || '';
+      if (!seen[m]) { seen[m] = true; order.push(m); }
+    });
+    order.sort(function (a, b) {
+      var ia = roster.indexOf(a);
+      var ib = roster.indexOf(b);
+      if (ia < 0 && ib < 0) return 0;
+      if (ia < 0) return 1;
+      if (ib < 0) return -1;
+      return ia - ib;
+    });
+    return order;
+  }
+
+  function kyumiSubjectText() {
+    var keys = kyumiSortedKeys();
+    var site = kyumiSiteValue();
+    var members = kyumiMembersInUse();
+    var namePart;
+    if (members.length === 1) namePart = members[0] || '（未記入）';
+    else if (members.length > 1) namePart = '隊員' + members.length + '名分';
+    else namePart = kyumiNameValue() || '（未記入）';
+    var monthSet = {};
+    keys.forEach(function (k) {
+      var d = parseDateOnly(k);
+      monthSet[d.getFullYear() * 12 + d.getMonth()] = { y: d.getFullYear(), m: d.getMonth() };
+    });
+    var months = Object.keys(monthSet);
+    if (months.length === 1) {
+      var mo = monthSet[months[0]];
+      return '【休み希望】' + mo.y + '年' + (mo.m + 1) + '月分 ' + site + ' ' + namePart;
+    }
+    return '【休み希望】' + site + ' ' + namePart;
+  }
+  function kyumiBodyText() {
+    var keys = kyumiSortedKeys();
+    var lines = [];
+    lines.push('翌月の休み希望を提出します。');
+    lines.push('');
+    lines.push('現場：' + kyumiSiteValue());
+    lines.push('報告者：' + (kyumiNameValue() || '（未記入）'));
+    lines.push('');
+    lines.push('【休み希望】');
+    if (!keys.length) {
+      lines.push('（日付が選択されていません）');
+    } else {
+      var monthSet = {};
+      keys.forEach(function (k) {
+        var d = parseDateOnly(k);
+        monthSet[d.getFullYear() * 12 + d.getMonth()] = true;
+      });
+      var multi = Object.keys(monthSet).length > 1;
+      kyumiMembersInUse().forEach(function (member) {
+        lines.push('■' + (member || '（未記入）'));
+        var lastMonth = null;
+        keys.forEach(function (k) {
+          if (((kyumiSel[k] && kyumiSel[k].member) || '') !== member) return;
+          var d = parseDateOnly(k);
+          var mi = d.getFullYear() * 12 + d.getMonth();
+          if (multi && mi !== lastMonth) {
+            lines.push('― ' + d.getFullYear() + '年' + (d.getMonth() + 1) + '月 ―');
+            lastMonth = mi;
+          }
+          lines.push('・' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + KYUMI_DOW[d.getDay()] + '）' + kyumiCond(kyumiSel[k].cond).label);
+        });
+      });
+    }
+    var rk = els.kyumiRemarks.value.trim();
+    if (rk) {
+      lines.push('');
+      lines.push('備考：' + rk);
+    }
+    return lines.join('\n');
+  }
+  function buildKyumiNameOptions() {
+    var roster = ROSTERS[kyumiSiteValue()] || [];
+    var html = '<option value="">選択してください</option>';
+    roster.forEach(function (n) {
+      html += '<option value="' + n.replace(/"/g, '&quot;') + '">' + n + '</option>';
+    });
+    html += '<option value="__other__">名簿にない場合は直接入力</option>';
+    els.kyumiNameSelect.innerHTML = html;
+  }
+
+  function toggleKyumiNameOther() {
+    els.kyumiNameOtherField.classList.toggle('show', els.kyumiNameSelect.value === '__other__');
+  }
+
+  function renderKyumiCalendar() {
+    if (!kyumiView) kyumiView = kyumiInitialView();
+    var y = kyumiView.y, m = kyumiView.m;
+    els.kyumiCalTitle.textContent = y + '年' + (m + 1) + '月';
+    var curIdx = y * 12 + m;
+    els.kyumiPrev.disabled = curIdx <= kyumiMinIndex();
+    els.kyumiNext.disabled = curIdx >= kyumiMinIndex() + 1;
+    var startDow = new Date(y, m, 1).getDay();
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var html = '<div class="ky-dow-row">' + KYUMI_DOW.map(function (w, i) {
+      return '<span class="ky-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</span>';
+    }).join('') + '</div><div class="ky-grid">';
+    for (var i = 0; i < startDow; i++) html += '<span class="ky-day empty"></span>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dow = new Date(y, m, d).getDay();
+      var key = kyumiDateKey(y, m, d);
+      var hol = KYUMI_HOLIDAYS[key];
+      var cond = kyumiSel[key] ? kyumiSel[key].cond : null;
+      var cls = 'ky-day' + ((dow === 0 || hol) ? ' sun' : (dow === 6 ? ' sat' : '')) + (cond ? ' sel' : '');
+      html += '<button type="button" class="' + cls + '" data-key="' + key + '" aria-pressed="' + (!!cond) + '">' +
+        '<span class="ky-dnum">' + d + '</span>' +
+        (hol ? '<span class="ky-hol">' + hol + '</span>' : '') +
+        (cond ? '<span class="ky-cond">' + kyumiCond(cond).short + '</span>' : '') +
+        '</button>';
+    }
+    html += '</div>';
+    els.kyumiCal.innerHTML = html;
+    Array.prototype.forEach.call(els.kyumiCal.querySelectorAll('.ky-day[data-key]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-key');
+        if (kyumiSel[key]) delete kyumiSel[key];
+        else kyumiSel[key] = { cond: 'full', member: kyumiNameValue() };
+        renderKyumiCalendar();
+        renderKyumiSelList();
+        regenerate();
+      });
+    });
+  }
+
+  function renderKyumiSelList() {
+    var keys = kyumiSortedKeys();
+    if (!keys.length) {
+      els.kyumiSelList.innerHTML = '<p class="hint" style="margin:0;">まだ日付が選択されていません。上のカレンダーで日付をタップしてください。</p>';
+      return;
+    }
+    els.kyumiSelList.innerHTML = keys.map(function (key) {
+      var d = parseDateOnly(key);
+      var label = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + KYUMI_DOW[d.getDay()] + '）';
+      var entry = kyumiSel[key];
+      var opts = KYUMI_CONDS.map(function (c) {
+        return '<option value="' + c.id + '"' + (entry.cond === c.id ? ' selected' : '') + '>' + c.label + '</option>';
+      }).join('');
+      return '<div class="ky-sel-row">' +
+        '<span class="ky-sel-date">' + label + '</span>' +
+        '<select class="ky-sel-member" data-key="' + key + '" aria-label="メンバー">' + kyumiMemberOptions(entry.member || '') + '</select>' +
+        '<select class="ky-sel-cond" data-key="' + key + '" aria-label="条件">' + opts + '</select>' +
+        '<button type="button" class="ky-sel-del" data-key="' + key + '">削除</button>' +
+        '</div>';
+    }).join('');
+    Array.prototype.forEach.call(els.kyumiSelList.querySelectorAll('.ky-sel-member'), function (sel) {
+      sel.addEventListener('change', function () {
+        var key = sel.getAttribute('data-key');
+        if (kyumiSel[key]) kyumiSel[key].member = sel.value;
+        regenerate();
+      });
+    });
+    Array.prototype.forEach.call(els.kyumiSelList.querySelectorAll('.ky-sel-cond'), function (sel) {
+      sel.addEventListener('change', function () {
+        var key = sel.getAttribute('data-key');
+        if (kyumiSel[key]) kyumiSel[key].cond = sel.value;
+        renderKyumiCalendar();
+        regenerate();
+      });
+    });
+    Array.prototype.forEach.call(els.kyumiSelList.querySelectorAll('.ky-sel-del'), function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-key');
+        delete kyumiSel[key];
+        renderKyumiCalendar();
+        renderKyumiSelList();
+        regenerate();
+      });
+    });
+  }
+
+  function applyTplMode() {
+    var isK = state.tplId === 'kyumi';
+    els.kyumiPanel.classList.toggle('show', isK);
+    els.normalSiteField.classList.toggle('kyumi-off', isK);
+    els.normalNamesField.classList.toggle('kyumi-off', isK);
+    if (isK && !kyumiActive) {
+      kyumiActive = true;
+      kyumiPrevSite = els.site.value;
+      var ks = KYUMI_SITES.indexOf(kyumiPrevSite) >= 0 ? kyumiPrevSite : (kyumiSiteVal || KYUMI_SITES[0]);
+      kyumiSiteVal = ks;
+      els.kyumiSite.value = ks;
+      els.site.value = ks;
+      togglePrevOffDuty();
+      buildKyumiNameOptions();
+      toggleKyumiNameOther();
+      if (!kyumiView) kyumiView = kyumiInitialView();
+      renderKyumiCalendar();
+      renderKyumiSelList();
+      if (els.to.value !== KYUMI_TO) {
+        els.to.value = KYUMI_TO;
+        saveStore({ to: KYUMI_TO });
+      }
+    } else if (!isK && kyumiActive) {
+      kyumiActive = false;
+      if (kyumiPrevSite !== null && els.site.value !== kyumiPrevSite) {
+        els.site.value = kyumiPrevSite;
+        saveStore({ site: kyumiPrevSite });
+        togglePrevOffDuty();
+        var roster = rosterToNames(kyumiPrevSite);
+        if (roster) {
+          names = roster;
+          renderNames();
+          saveStore({ names: names });
+        }
+      }
+      if (els.to.value === KYUMI_TO) {
+        els.to.value = KYUMI_DEFAULT_TO;
+        saveStore({ to: KYUMI_DEFAULT_TO });
+      }
+    }
+  }
+
   function regenerate() {
     var t = currentTemplate();
     var f = fieldsFromForm();
@@ -1785,6 +2315,7 @@
     togglePrevOffDuty();
     renderTplList();
     renderNames();
+    applyTplMode();
     regenerate();
     tickClock();
     setInterval(tickClock, 30000);
@@ -1846,6 +2377,41 @@
       state.bodyDirty = false;
       state.subjectDirty = false;
       regenerate();
+    });
+
+    els.kyumiSite.addEventListener('change', function () {
+      kyumiSiteVal = els.kyumiSite.value;
+      els.site.value = kyumiSiteVal;
+      buildKyumiNameOptions();
+      toggleKyumiNameOther();
+      renderKyumiSelList();
+      regenerate();
+    });
+
+    els.kyumiNameSelect.addEventListener('change', function () {
+      toggleKyumiNameOther();
+      regenerate();
+    });
+
+    els.kyumiNameOther.addEventListener('input', function () { regenerate(); });
+    els.kyumiRemarks.addEventListener('input', function () { regenerate(); });
+
+    els.kyumiPrev.addEventListener('click', function () {
+      if (!kyumiView) kyumiView = kyumiInitialView();
+      var idx = kyumiView.y * 12 + kyumiView.m;
+      if (idx <= kyumiMinIndex()) return;
+      idx--;
+      kyumiView = { y: Math.floor(idx / 12), m: idx % 12 };
+      renderKyumiCalendar();
+    });
+
+    els.kyumiNext.addEventListener('click', function () {
+      if (!kyumiView) kyumiView = kyumiInitialView();
+      var idx = kyumiView.y * 12 + kyumiView.m;
+      if (idx >= kyumiMinIndex() + 1) return;
+      idx++;
+      kyumiView = { y: Math.floor(idx / 12), m: idx % 12 };
+      renderKyumiCalendar();
     });
 
     els.sendBtn.addEventListener('click', function () {
