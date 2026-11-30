@@ -2016,12 +2016,26 @@
   function kyumiBodyText() {
     var keys = kyumiSortedKeys();
     var lines = [];
-    lines.push('翌月の休み希望を提出します。');
+    var monthSet2 = {};
+    keys.forEach(function (k) {
+      var d = parseDateOnly(k);
+      monthSet2[d.getFullYear() * 12 + d.getMonth()] = { y: d.getFullYear(), m: d.getMonth() };
+    });
+    var monthKeys = Object.keys(monthSet2).sort();
+    if (monthKeys.length) {
+      var monthLabel = monthKeys.map(function (mk) {
+        var mo = monthSet2[mk];
+        return mo.y + '年' + (mo.m + 1) + '月';
+      }).join('・');
+      lines.push(monthLabel + 'の勤務希望を提出します。');
+    } else {
+      lines.push('勤務希望を提出します。');
+    }
     lines.push('');
     lines.push('現場：' + kyumiSiteValue());
     lines.push('氏名：' + (kyumiNameValue() || '（未記入）'));
     lines.push('');
-    lines.push('【休み希望】');
+    lines.push('【勤務希望】');
     if (!keys.length) {
       lines.push('（日付が選択されていません）');
     } else {
