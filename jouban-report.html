@@ -878,6 +878,92 @@
     cursor: pointer;
   }
 
+  /* ===== kyumi board ===== */
+  #kyumiBoardStatus {
+    display: none;
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--accent-tint);
+    border: 1px solid var(--accent);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  #kyumiBoardStatus.show { display: block; }
+
+  .ky-load-status { color: var(--ink-soft); font-size: 0.85rem; margin: 2px 0 8px; min-height: 1em; }
+
+  .ky-board-btn {
+    font-family: inherit;
+    width: 100%;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 12px 14px;
+    min-height: 48px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .ky-board-btn:hover { background: var(--accent-tint); }
+
+  #kyumiBoard { display: none; margin-top: 12px; }
+  #kyumiBoard.show { display: grid; gap: 10px; }
+
+  .ky-board-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .ky-board-msg { color: var(--ink-soft); font-size: 0.9rem; margin: 4px 0; }
+
+  .kyb-day {
+    min-height: 54px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 2px 4px;
+    gap: 1px;
+  }
+  .kyb-day.empty { border: none; background: transparent; }
+  .kyb-day .ky-dnum { font-size: 1rem; font-weight: 700; line-height: 1.15; }
+  .kyb-day.sun .ky-dnum { color: var(--warn); }
+  .kyb-day.sat .ky-dnum { color: var(--accent); }
+  .kyb-day .ky-hol { font-size: 0.58rem; color: var(--warn); line-height: 1.1; }
+
+  .kyb-wish {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 1px 6px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .kyb-member {
+    background: var(--surface-sunken);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+  .kyb-member-name { font-weight: 700; margin: 0 0 4px; color: var(--ink); }
+  .kyb-line { margin: 2px 0; font-size: 0.92rem; }
+  .kyb-remarks, .kyb-updated { margin: 4px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+
 
   .name-list {
     display: grid;
@@ -1253,7 +1339,6 @@
     <div class="hero-title-row">
       <h1>上番報告</h1>
       <span class="safety-msg">今日も一日ご安全に</span>
-      
     </div>
     <p class="lede">現場到着時に、その場でテンプレートを選んで報告文を作成し、メールで送信します。</p>
     <svg class="hero-waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
@@ -1364,18 +1449,21 @@
         <div class="field">
           <label for="kyumiSiteInput">現場名</label>
           <select id="kyumiSiteInput">
+            <option value="益田市役所本庁">益田市役所本庁</option>
             <option value="美都分庁舎">美都分庁舎</option>
           </select>
-          <p class="hint">休み希望は美都分庁舎の方が対象です。</p>
+          <p class="hint">休み希望は市役所・美都分庁舎の方が対象です。</p>
         </div>
         <div class="field">
           <label for="kyumiNameSelect">お名前</label>
           <select id="kyumiNameSelect"></select>
+          <p class="hint">名前を選ぶと登録済みの希望が読み込まれます。</p>
         </div>
         <div class="field" id="kyumiNameOtherField">
           <label for="kyumiNameOtherInput">お名前（直接入力）</label>
           <input id="kyumiNameOtherInput" type="text" placeholder="例）山田 太郎" autocomplete="off" />
         </div>
+        <p class="ky-load-status" id="kyumiLoadStatus" role="status"></p>
         <div class="field">
           <label>休み希望日</label>
           <div class="ky-cal-box">
@@ -1395,6 +1483,21 @@
         <div class="field">
           <label for="kyumiRemarksInput">備考（任意）</label>
           <textarea id="kyumiRemarksInput" rows="2" placeholder="例）有給は2日まで、など"></textarea>
+        </div>
+        <div class="field">
+          <button type="button" class="ky-board-btn" id="kyumiBoardBtn">みんなの希望を見る</button>
+          <div id="kyumiBoard">
+            <div class="ky-cal-nav">
+              <button type="button" class="ky-nav-btn" id="kyumiBoardPrevBtn">&#9664; 前の月</button>
+              <span class="ky-cal-title" id="kyumiBoardTitle"></span>
+              <button type="button" class="ky-nav-btn" id="kyumiBoardNextBtn">次の月 &#9654;</button>
+            </div>
+            <div class="ky-board-meta">
+              <span>対象現場：<strong id="kyumiBoardSite"></strong></span>
+              <button type="button" class="ky-nav-btn" id="kyumiBoardReloadBtn">更新</button>
+            </div>
+            <div id="kyumiBoardBody"></div>
+          </div>
         </div>
       </div>
       <div class="field two" id="normalSiteField">
@@ -1487,6 +1590,7 @@
           メールアプリを開く
         </a>
       </div>
+      <p id="kyumiBoardStatus" role="status"></p>
       <p class="hint">「メールアプリを開く」を押すと、お使いのメールアプリが開き、宛先・件名・本文が入力された状態になります。<strong>開いたメールアプリで内容を確認して、必ず「送信」を押してください。送信を押すまで報告は完了しません。</strong>開かない場合は、パソコン・スマホ側で既定のメールアプリが設定されているかご確認ください。</p>
     </section>
   </div>
@@ -1545,7 +1649,7 @@
     },
     {
       id: 'kyumi',
-      name: '翌月休み希望送信（美都）',
+      name: '翌月休み希望送信（市役所・美都）',
       desc: '翌月の休み希望をカレンダーで選んで勤務表作成者へ送信',
       status: { label: '休み希望', tone: 'ok' },
       icon: '<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 15l2 2 4-4"/>',
@@ -1592,6 +1696,16 @@
     kyumiNext: document.getElementById('kyumiNextBtn'),
     kyumiSelList: document.getElementById('kyumiSelList'),
     kyumiRemarks: document.getElementById('kyumiRemarksInput'),
+    kyumiBoardBtn: document.getElementById('kyumiBoardBtn'),
+    kyumiBoard: document.getElementById('kyumiBoard'),
+    kyumiBoardPrev: document.getElementById('kyumiBoardPrevBtn'),
+    kyumiBoardNext: document.getElementById('kyumiBoardNextBtn'),
+    kyumiBoardTitle: document.getElementById('kyumiBoardTitle'),
+    kyumiBoardSite: document.getElementById('kyumiBoardSite'),
+    kyumiBoardReload: document.getElementById('kyumiBoardReloadBtn'),
+    kyumiBoardBody: document.getElementById('kyumiBoardBody'),
+    kyumiBoardStatus: document.getElementById('kyumiBoardStatus'),
+    kyumiLoadStatus: document.getElementById('kyumiLoadStatus'),
     clock: document.getElementById('clock')
   };
 
@@ -1934,8 +2048,10 @@
   }
 
   /* ===== kyumi (day-off requests) ===== */
-  var KYUMI_SITES = ['美都分庁舎'];
+  var KYUMI_SITES = ['益田市役所本庁', '美都分庁舎'];
   var KYUMI_TO = 'takahata@kigyokeibi.jp';
+  // 共有ボードのウェブアプリURL（デプロイ後に実URLへ差し替える。空の間は登録・掲示板は無効）
+  var KYUMI_API_URL = 'https://script.google.com/macros/s/AKfycbyn_VNg5u2LAPwhZyGJ40j0DbtyJPBotsftk6obtQ7LzoEkfPcr_hKMRI63CjY8Dd7c0g/exec';
   var KYUMI_DEFAULT_TO = 'masuda2021kigyokeibi@gmail.com';
   var KYUMI_CONDS = [
     { id: 'full', label: '全日休み', short: '全休' },
@@ -2153,6 +2269,311 @@
     });
   }
 
+  /* ===== kyumi board (shared wishes) ===== */
+  var kyumiBoardView = null;
+  var kyumiBoardOpen = false;
+  var kyumiBoardSeq = 0;
+  var kyumiJsonpTimer = null;
+
+  function kyumiEsc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function kyumiSetBoardStatus(text) {
+    els.kyumiBoardStatus.textContent = text || '';
+    els.kyumiBoardStatus.classList.toggle('show', !!text && state.tplId === 'kyumi');
+  }
+
+  function kyumiBuildPayload() {
+    var keys = kyumiSortedKeys();
+    var monthSet = {};
+    var entries = keys.map(function (k) {
+      monthSet[k.slice(0, 7)] = true;
+      var c = kyumiCond(kyumiSel[k]);
+      return { date: k, cond: c.id, label: c.label };
+    });
+    var months = Object.keys(monthSet).sort();
+    if (!months.length) {
+      if (!kyumiView) kyumiView = kyumiInitialView();
+      months = [kyumiView.y + '-' + pad(kyumiView.m + 1)];
+    }
+    return {
+      site: kyumiSiteValue(),
+      name: kyumiNameValue(),
+      remarks: els.kyumiRemarks.value.trim(),
+      months: months,
+      entries: entries
+    };
+  }
+
+  function kyumiPostRegistration() {
+    if (!KYUMI_API_URL) { kyumiSetBoardStatus(''); return; }
+    var sent = false;
+    if (typeof fetch === 'function') {
+      try {
+        fetch(KYUMI_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(kyumiBuildPayload()),
+          keepalive: true
+        });
+        sent = true;
+      } catch (e) {}
+    }
+    kyumiSetBoardStatus(sent ? '共有ボードにも登録を送りました（メールアプリでの送信も忘れずに）' : '');
+  }
+
+  /* ===== kyumi overwrite guard + load-to-edit ===== */
+  var kyumiGuardBusy = false;
+  var kyumiLoadSeq = 0;
+
+  // 掲示板とは独立した JSONP 取得（ガード・読み込み用）。失敗時は done(null)。
+  function kyumiJsonpFetch(monthStr, site, callbackName, done) {
+    var finished = false;
+    var script = document.createElement('script');
+    var timer = setTimeout(function () { finish(null); }, 10000);
+    function finish(data) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      done(data && data.ok ? data : null);
+    }
+    window[callbackName] = function (data) { finish(data); };
+    script.onerror = function () { finish(null); };
+    script.src = KYUMI_API_URL + (KYUMI_API_URL.indexOf('?') >= 0 ? '&' : '?') +
+      'month=' + encodeURIComponent(monthStr) +
+      '&site=' + encodeURIComponent(site) +
+      '&callback=' + callbackName;
+    document.body.appendChild(script);
+  }
+
+  // 送信前ガード: 登録済みの希望が消える場合だけ confirm し、OK なら POST + メールを開く。
+  // 取得に失敗した場合は止めずに進める（メールが本線）。
+  function kyumiGuardAndSend(mailtoHref) {
+    var payload = kyumiBuildPayload();
+    function proceed() {
+      kyumiGuardBusy = false;
+      kyumiPostRegistration();
+      location.href = mailtoHref;
+    }
+    var name = payload.name;
+    if (!name) { proceed(); return; }
+    var sel = {};
+    payload.entries.forEach(function (en) { sel[en.date] = true; });
+    var months = payload.months.slice();
+    var lost = [];
+    var i = 0;
+    (function next() {
+      if (i >= months.length) {
+        if (!lost.length) { proceed(); return; }
+        lost.sort();
+        var days = lost.map(function (k) {
+          var d = parseDateOnly(k);
+          return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+        });
+        var ok = true;
+        try {
+          ok = window.confirm(name + 'さんの登録済みの希望（' + days.join('、') + '）が、この送信で消えます。名前と内容を確認してください。このまま送信しますか？');
+        } catch (e) { ok = true; }
+        if (ok) { proceed(); return; }
+        kyumiGuardBusy = false;
+        kyumiSetBoardStatus('送信を中止しました。お名前と希望日を確認してください');
+        return;
+      }
+      var m = months[i++];
+      kyumiJsonpFetch(m, payload.site, '__kyumiGuardCb', function (data) {
+        if (!data) { proceed(); return; }
+        (data.wishes || []).forEach(function (w) {
+          if (w.name === name && !sel[w.date]) lost.push(w.date);
+        });
+        next();
+      });
+    })();
+  }
+
+  function kyumiSetLoadStatus(text) {
+    els.kyumiLoadStatus.textContent = text || '';
+  }
+
+  // 方式B: 選んだメンバーの登録済み希望（翌月〜翌々月）を読み込んで編集状態にする。
+  // 読み込み中に手で変更された場合は結果を破棄する。新しい読み込みが始まったら古い応答は破棄する。
+  function kyumiLoadRegistered() {
+    if (!KYUMI_API_URL) return;
+    var name = kyumiNameValue();
+    if (!name) { kyumiSetLoadStatus(''); return; }
+    var site = kyumiSiteValue();
+    var seq = ++kyumiLoadSeq;
+    var snapshot = JSON.stringify(kyumiSel) + '|' + els.kyumiRemarks.value;
+    var base = kyumiMinIndex();
+    var months = [0, 1].map(function (off) {
+      var idx = base + off;
+      return Math.floor(idx / 12) + '-' + pad(idx % 12 + 1);
+    });
+    var wishes = [];
+    var i = 0;
+    (function next() {
+      if (i >= months.length) {
+        if (seq !== kyumiLoadSeq) return;
+        if (JSON.stringify(kyumiSel) + '|' + els.kyumiRemarks.value !== snapshot) {
+          kyumiSetLoadStatus('読み込みを取りやめました');
+          return;
+        }
+        var mine = wishes.filter(function (w) { return w.name === name; });
+        var newSel = {};
+        mine.forEach(function (w) { newSel[w.date] = kyumiCond(w.cond).id; });
+        kyumiSel = newSel;
+        var rk = '';
+        mine.forEach(function (w) { if (!rk && w.remarks) rk = w.remarks; });
+        els.kyumiRemarks.value = rk;
+        renderKyumiCalendar();
+        renderKyumiSelList();
+        regenerate();
+        kyumiSetLoadStatus(mine.length
+          ? name + 'さんの登録済みの希望を読み込みました'
+          : name + 'さんの登録済みの希望はまだありません');
+        return;
+      }
+      var m = months[i++];
+      kyumiJsonpFetch(m, site, '__kyumiLoadCb', function (data) {
+        if (seq !== kyumiLoadSeq) return;
+        if (!data) {
+          kyumiSetLoadStatus('登録済みの希望を読み込めませんでした（手入力で続けてください）');
+          return;
+        }
+        wishes = wishes.concat(data.wishes || []);
+        next();
+      });
+    })();
+  }
+
+  function kyumiBoardMonthStr() {
+    return kyumiBoardView.y + '-' + pad(kyumiBoardView.m + 1);
+  }
+
+  function updateKyumiBoardHead() {
+    if (!kyumiBoardView) kyumiBoardView = kyumiView ? { y: kyumiView.y, m: kyumiView.m } : kyumiInitialView();
+    els.kyumiBoardTitle.textContent = kyumiBoardView.y + '年' + (kyumiBoardView.m + 1) + '月';
+    els.kyumiBoardSite.textContent = kyumiSiteValue();
+    var idx = kyumiBoardView.y * 12 + kyumiBoardView.m;
+    els.kyumiBoardPrev.disabled = idx <= kyumiMinIndex();
+    els.kyumiBoardNext.disabled = idx >= kyumiMinIndex() + 1;
+  }
+
+  function kyumiSurname(name) {
+    var s = String(name || '');
+    var i1 = s.indexOf(' ');
+    var i2 = s.indexOf('\u3000');
+    var i = i1 < 0 ? i2 : (i2 < 0 ? i1 : Math.min(i1, i2));
+    return i > 0 ? s.slice(0, i) : s;
+  }
+
+  function kyumiCondShort(w) {
+    for (var i = 0; i < KYUMI_CONDS.length; i++) {
+      if (KYUMI_CONDS[i].id === w.cond) return KYUMI_CONDS[i].short;
+    }
+    return w.label || '';
+  }
+
+  function renderKyumiBoard(data) {
+    var wishes = data.wishes || [];
+    updateKyumiBoardHead();
+    if (!wishes.length) {
+      els.kyumiBoardBody.innerHTML = '<p class="ky-board-msg">この月の希望はまだ登録されていません</p>';
+      return;
+    }
+    var y = kyumiBoardView.y, m = kyumiBoardView.m;
+    var byDate = {};
+    var byName = {};
+    var nameOrder = [];
+    wishes.forEach(function (w) {
+      (byDate[w.date] = byDate[w.date] || []).push(w);
+      if (!byName[w.name]) { byName[w.name] = []; nameOrder.push(w.name); }
+      byName[w.name].push(w);
+    });
+    var startDow = new Date(y, m, 1).getDay();
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var html = '<div class="ky-dow-row">' + KYUMI_DOW.map(function (w2, i) {
+      return '<span class="ky-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w2 + '</span>';
+    }).join('') + '</div><div class="ky-grid">';
+    for (var i = 0; i < startDow; i++) html += '<span class="kyb-day empty"></span>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var dow = new Date(y, m, d).getDay();
+      var key = kyumiDateKey(y, m, d);
+      var hol = KYUMI_HOLIDAYS[key];
+      var cls = 'kyb-day' + ((dow === 0 || hol) ? ' sun' : (dow === 6 ? ' sat' : ''));
+      html += '<div class="' + cls + '"><span class="ky-dnum">' + d + '</span>' +
+        (hol ? '<span class="ky-hol">' + kyumiEsc(hol) + '</span>' : '');
+      (byDate[key] || []).forEach(function (w) {
+        html += '<span class="kyb-wish">' + kyumiEsc(kyumiSurname(w.name)) + ' ' + kyumiEsc(kyumiCondShort(w)) + '</span>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    var roster = ROSTERS[kyumiSiteValue()] || [];
+    var ordered = roster.filter(function (n) { return byName[n]; });
+    nameOrder.forEach(function (n) { if (ordered.indexOf(n) < 0) ordered.push(n); });
+    ordered.forEach(function (n) {
+      var rows = byName[n].slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      html += '<div class="kyb-member"><p class="kyb-member-name">\u25a0' + kyumiEsc(n) + '</p>';
+      rows.forEach(function (w) {
+        var d = parseDateOnly(w.date);
+        html += '<p class="kyb-line">\u30fb' + (d.getMonth() + 1) + '\u6708' + d.getDate() + '\u65e5\uff08' + KYUMI_DOW[d.getDay()] + '\uff09' + kyumiEsc(w.label) + '</p>';
+      });
+      var rk = '';
+      var upd = '';
+      rows.forEach(function (w) { if (!rk && w.remarks) rk = w.remarks; if (w.updated) upd = w.updated; });
+      if (rk) html += '<p class="kyb-remarks">\u5099\u8003\uff1a' + kyumiEsc(rk) + '</p>';
+      if (upd) html += '<p class="kyb-updated">\u6700\u7d42\u66f4\u65b0\uff1a' + kyumiEsc(upd) + '</p>';
+      html += '</div>';
+    });
+    els.kyumiBoardBody.innerHTML = html;
+  }
+
+  function kyumiBoardFetch() {
+    updateKyumiBoardHead();
+    if (!KYUMI_API_URL) {
+      els.kyumiBoardBody.innerHTML = '<p class="ky-board-msg">共有ボードは準備中です</p>';
+      return;
+    }
+    var body = els.kyumiBoardBody;
+    body.innerHTML = '<p class="ky-board-msg">読み込み中\u2026</p>';
+    var seq = ++kyumiBoardSeq;
+    var done = false;
+    var old = document.getElementById('kyumiJsonpScript');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var script = document.createElement('script');
+    script.id = 'kyumiJsonpScript';
+    function finish(htmlStr) {
+      if (done || seq !== kyumiBoardSeq) return;
+      done = true;
+      if (kyumiJsonpTimer) { clearTimeout(kyumiJsonpTimer); kyumiJsonpTimer = null; }
+      body.innerHTML = htmlStr;
+    }
+    window.__kyumiBoardCb = function (data) {
+      if (done || seq !== kyumiBoardSeq) return;
+      if (!data || !data.ok) {
+        finish('<p class="ky-board-msg">読み込めませんでした。通信環境を確認して、もう一度お試しください</p>');
+        return;
+      }
+      done = true;
+      if (kyumiJsonpTimer) { clearTimeout(kyumiJsonpTimer); kyumiJsonpTimer = null; }
+      renderKyumiBoard(data);
+    };
+    kyumiJsonpTimer = setTimeout(function () {
+      finish('<p class="ky-board-msg">読み込めませんでした。通信環境を確認して、もう一度お試しください</p>');
+    }, 10000);
+    script.onerror = function () {
+      finish('<p class="ky-board-msg">読み込めませんでした。通信環境を確認して、もう一度お試しください</p>');
+    };
+    script.src = KYUMI_API_URL + (KYUMI_API_URL.indexOf('?') >= 0 ? '&' : '?') +
+      'month=' + encodeURIComponent(kyumiBoardMonthStr()) +
+      '&site=' + encodeURIComponent(kyumiSiteValue()) +
+      '&callback=__kyumiBoardCb';
+    document.body.appendChild(script);
+  }
+
   function applyTplMode() {
     var isK = state.tplId === 'kyumi';
     els.kyumiPanel.classList.toggle('show', isK);
@@ -2177,6 +2598,7 @@
       }
     } else if (!isK && kyumiActive) {
       kyumiActive = false;
+      kyumiSetBoardStatus('');
       if (kyumiPrevSite !== null && els.site.value !== kyumiPrevSite) {
         els.site.value = kyumiPrevSite;
         saveStore({ site: kyumiPrevSite });
@@ -2344,15 +2766,20 @@
       els.site.value = kyumiSiteVal;
       buildKyumiNameOptions();
       toggleKyumiNameOther();
+      kyumiLoadRegistered();
+      updateKyumiBoardHead();
+      if (kyumiBoardOpen) kyumiBoardFetch();
       regenerate();
     });
 
     els.kyumiNameSelect.addEventListener('change', function () {
       toggleKyumiNameOther();
+      kyumiLoadRegistered();
       regenerate();
     });
 
     els.kyumiNameOther.addEventListener('input', function () { regenerate(); });
+    els.kyumiNameOther.addEventListener('change', function () { kyumiLoadRegistered(); });
     els.kyumiRemarks.addEventListener('input', function () { regenerate(); });
 
     els.kyumiPrev.addEventListener('click', function () {
@@ -2373,8 +2800,46 @@
       renderKyumiCalendar();
     });
 
-    els.sendBtn.addEventListener('click', function () {
+    els.kyumiBoardBtn.addEventListener('click', function () {
+      kyumiBoardOpen = !kyumiBoardOpen;
+      els.kyumiBoard.classList.toggle('show', kyumiBoardOpen);
+      els.kyumiBoardBtn.textContent = kyumiBoardOpen ? 'みんなの希望を閉じる' : 'みんなの希望を見る';
+      if (kyumiBoardOpen) {
+        kyumiBoardView = kyumiView ? { y: kyumiView.y, m: kyumiView.m } : kyumiInitialView();
+        kyumiBoardFetch();
+      }
+    });
+
+    els.kyumiBoardPrev.addEventListener('click', function () {
+      if (!kyumiBoardView) return;
+      var idx = kyumiBoardView.y * 12 + kyumiBoardView.m;
+      if (idx <= kyumiMinIndex()) return;
+      idx--;
+      kyumiBoardView = { y: Math.floor(idx / 12), m: idx % 12 };
+      kyumiBoardFetch();
+    });
+
+    els.kyumiBoardNext.addEventListener('click', function () {
+      if (!kyumiBoardView) return;
+      var idx = kyumiBoardView.y * 12 + kyumiBoardView.m;
+      if (idx >= kyumiMinIndex() + 1) return;
+      idx++;
+      kyumiBoardView = { y: Math.floor(idx / 12), m: idx % 12 };
+      kyumiBoardFetch();
+    });
+
+    els.kyumiBoardReload.addEventListener('click', function () {
+      if (kyumiBoardOpen) kyumiBoardFetch();
+    });
+
+    els.sendBtn.addEventListener('click', function (ev) {
       updateSendHref();
+      if (state.tplId !== 'kyumi') return;
+      if (!KYUMI_API_URL) { kyumiPostRegistration(); return; }
+      ev.preventDefault();
+      if (kyumiGuardBusy) return;
+      kyumiGuardBusy = true;
+      kyumiGuardAndSend(els.sendBtn.href);
     });
   }
 
