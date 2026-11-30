@@ -1364,10 +1364,9 @@
         <div class="field">
           <label for="kyumiSiteInput">現場名</label>
           <select id="kyumiSiteInput">
-            <option value="益田市役所本庁">益田市役所本庁</option>
             <option value="美都分庁舎">美都分庁舎</option>
           </select>
-          <p class="hint">休み希望は市役所・美都分庁舎の方が対象です。</p>
+          <p class="hint">休み希望は美都分庁舎の方が対象です。</p>
         </div>
         <div class="field">
           <label for="kyumiNameSelect">お名前</label>
@@ -1546,7 +1545,7 @@
     },
     {
       id: 'kyumi',
-      name: '翌月休み希望送信（市役所・美都）',
+      name: '翌月休み希望送信（美都）',
       desc: '翌月の休み希望をカレンダーで選んで勤務表作成者へ送信',
       status: { label: '休み希望', tone: 'ok' },
       icon: '<path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 15l2 2 4-4"/>',
@@ -1935,7 +1934,7 @@
   }
 
   /* ===== kyumi (day-off requests) ===== */
-  var KYUMI_SITES = ['益田市役所本庁', '美都分庁舎'];
+  var KYUMI_SITES = ['美都分庁舎'];
   var KYUMI_TO = 'takahata@kigyokeibi.jp';
   var KYUMI_DEFAULT_TO = 'masuda2021kigyokeibi@gmail.com';
   var KYUMI_CONDS = [
