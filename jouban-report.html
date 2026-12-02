@@ -5,6 +5,29 @@
 <title>上番報告</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
+<!-- 自動更新: このページの版数。更新時は version.json の version と必ず同じ値にそろえること -->
+<script>
+(function () {
+  var PAGE_VERSION = '20261202-3';
+  try {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.version || data.version === PAGE_VERSION) return;
+        var guardKey = 'jouban-reloaded-' + data.version;
+        try {
+          if (sessionStorage.getItem(guardKey)) return;
+          sessionStorage.setItem(guardKey, '1');
+        } catch (e) {}
+        var url = new URL(location.href);
+        if (url.searchParams.get('v') === data.version) return;
+        url.searchParams.set('v', data.version);
+        location.replace(url.toString());
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
