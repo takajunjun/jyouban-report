@@ -1582,6 +1582,7 @@
           <option value="takahata@kigyokeibi.jp">高畑（勤務表作成）</option>
           <option value="jun2010takahata17@gmail.com">緊急連絡先（高畑私用）</option>
         </select>
+        <p class="hint" id="toFixedNote" style="display:none;">定刻上番の宛先は益田支店に固定されています（変更できません）。</p>
       </div>
       <p class="send-warn">※このボタンを押しただけでは送信されません。このあと開くメールアプリで、必ず「送信」を押してください。</p>
       <div class="sendbar">
@@ -1673,6 +1674,7 @@
     subject: document.getElementById('subjectInput'),
     body: document.getElementById('reportBody'),
     to: document.getElementById('toInput'),
+    toFixedNote: document.getElementById('toFixedNote'),
     statusPill: document.getElementById('statusPill'),
     resetBtn: document.getElementById('resetBtn'),
     sendBtn: document.getElementById('sendBtn'),
@@ -2576,6 +2578,18 @@
 
   function applyTplMode() {
     var isK = state.tplId === 'kyumi';
+    // 定刻上番（teiji）の宛先は益田支店に固定する（誤送信防止）
+    var isT = state.tplId === 'teiji';
+    if (isT) {
+      if (els.to.value !== KYUMI_DEFAULT_TO) {
+        els.to.value = KYUMI_DEFAULT_TO;
+        saveStore({ to: KYUMI_DEFAULT_TO });
+      }
+      els.to.disabled = true;
+    } else {
+      els.to.disabled = false;
+    }
+    if (els.toFixedNote) els.toFixedNote.style.display = isT ? '' : 'none';
     els.kyumiPanel.classList.toggle('show', isK);
     els.normalSiteField.classList.toggle('kyumi-off', isK);
     els.normalNamesField.classList.toggle('kyumi-off', isK);
@@ -2637,7 +2651,8 @@
   }
 
   function updateSendHref() {
-    var to = els.to.value.trim();
+    // 定刻上番は宛先欄の状態によらず益田支店へ送る
+    var to = state.tplId === 'teiji' ? KYUMI_DEFAULT_TO : els.to.value.trim();
     var subject = encodeURIComponent(els.subject.value);
     var body = encodeURIComponent(els.body.value);
     els.sendBtn.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + subject + '&body=' + body;
