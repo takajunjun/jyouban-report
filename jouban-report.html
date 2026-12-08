@@ -2,32 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>上番報告</title>
+<title>勤務報告</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<!-- 自動更新: このページの版数。更新時は version.json の version と必ず同じ値にそろえること -->
-<script>
-(function () {
-  var PAGE_VERSION = '20261202-3';
-  try {
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (!data || !data.version || data.version === PAGE_VERSION) return;
-        var guardKey = 'jouban-reloaded-' + data.version;
-        try {
-          if (sessionStorage.getItem(guardKey)) return;
-          sessionStorage.setItem(guardKey, '1');
-        } catch (e) {}
-        var url = new URL(location.href);
-        if (url.searchParams.get('v') === data.version) return;
-        url.searchParams.set('v', data.version);
-        location.replace(url.toString());
-      })
-      .catch(function () {});
-  } catch (e) {}
-})();
-</script>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -1360,10 +1337,10 @@
       <div class="now-clock" id="clock"></div>
     </div>
     <div class="hero-title-row">
-      <h1>上番報告</h1>
+      <h1>勤務報告</h1>
       <span class="safety-msg">今日も一日ご安全に</span>
     </div>
-    <p class="lede">現場到着時に、その場でテンプレートを選んで報告文を作成し、メールで送信します。</p>
+    <p class="lede">現場で、その場でテンプレートを選んで報告文を作成し、メールで送信します。</p>
     <svg class="hero-waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,40 C150,80 350,0 600,35 C850,70 1050,10 1200,45 L1200,90 L0,90 Z" fill="rgba(255,255,255,0.16)"/>
       <path d="M0,55 C200,90 400,25 650,55 C900,85 1050,35 1200,60 L1200,90 L0,90 Z" fill="rgba(255,255,255,0.28)"/>
@@ -1538,7 +1515,7 @@
           <p class="hint">選択した現場の隊員が自動で入ります（現在の氏名欄は上書きされます）。</p>
         </div>
         <div>
-          <label for="whenInput">上番日</label>
+          <label for="whenInput" id="whenLabel">上番日</label>
           <input id="whenInput" type="date" />
         </div>
         <div id="prevOffDutyField">
@@ -1603,8 +1580,8 @@
         <select id="toInput">
           <option value="masuda2021kigyokeibi@gmail.com">益田支店（通常の報告先）</option>
           <option value="takahata@kigyokeibi.jp">高畑（勤務表作成）</option>
+          <option value="jun2010takahata17@gmail.com">緊急連絡先（高畑私用）</option>
         </select>
-        <p class="hint" id="toFixedNote" style="display:none;">定刻上番の宛先は益田支店に固定されています（変更できません）。</p>
       </div>
       <p class="send-warn">※このボタンを押しただけでは送信されません。このあと開くメールアプリで、必ず「送信」を押してください。</p>
       <div class="sendbar">
@@ -1656,6 +1633,19 @@
       }
     },
     {
+      id: 'geban',
+      name: '定刻下番（異常なし）',
+      desc: '勤務を終了し、周辺・資機材に異常なく下番',
+      status: { label: '下番報告', tone: 'ok' },
+      icon: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+      needsRemarks: false,
+      subject: function (f) { return '【下番報告】' + f.site + ' ' + f.dateJp; },
+      body: function (f) {
+        return '本日' + f.dateJp + '、' + f.site + 'の勤務を終了し、下番いたしました。\n\n' +
+          '隊員：\n' + (f.names || '（未記入）');
+      }
+    },
+    {
       id: 'ijo',
       name: '特記事項・異常報告',
       desc: '上番時に確認した特記事項を報告',
@@ -1686,6 +1676,7 @@
     tplList: document.getElementById('tplList'),
     site: document.getElementById('siteInput'),
     when: document.getElementById('whenInput'),
+    whenLabel: document.getElementById('whenLabel'),
     prevOffDutyField: document.getElementById('prevOffDutyField'),
     prevOffDuty: document.getElementById('prevOffDutyInput'),
     nameList: document.getElementById('nameList'),
@@ -1696,7 +1687,6 @@
     subject: document.getElementById('subjectInput'),
     body: document.getElementById('reportBody'),
     to: document.getElementById('toInput'),
-    toFixedNote: document.getElementById('toFixedNote'),
     statusPill: document.getElementById('statusPill'),
     resetBtn: document.getElementById('resetBtn'),
     sendBtn: document.getElementById('sendBtn'),
@@ -2600,24 +2590,6 @@
 
   function applyTplMode() {
     var isK = state.tplId === 'kyumi';
-    // 定刻上番（teiji）の宛先は益田支店に、休み希望（kyumi）の宛先は高畑に固定する（誤送信防止）
-    var isT = state.tplId === 'teiji';
-    var fixedTo = isT ? KYUMI_DEFAULT_TO : (isK ? KYUMI_TO : null);
-    if (fixedTo) {
-      if (els.to.value !== fixedTo) {
-        els.to.value = fixedTo;
-        saveStore({ to: fixedTo });
-      }
-      els.to.disabled = true;
-    } else {
-      els.to.disabled = false;
-      if (!els.to.value) els.to.value = KYUMI_DEFAULT_TO;
-    }
-    if (els.toFixedNote) {
-      els.toFixedNote.style.display = fixedTo ? '' : 'none';
-      if (isT) els.toFixedNote.textContent = '定刻上番の宛先は益田支店に固定されています（変更できません）。';
-      else if (isK) els.toFixedNote.textContent = '休み希望の宛先は高畑に固定されています（変更できません）。';
-    }
     els.kyumiPanel.classList.toggle('show', isK);
     els.normalSiteField.classList.toggle('kyumi-off', isK);
     els.normalNamesField.classList.toggle('kyumi-off', isK);
@@ -2670,6 +2642,8 @@
     els.statusPill.textContent = t.status.label;
     els.statusPill.className = 'status-pill ' + t.status.tone;
 
+    if (els.whenLabel) els.whenLabel.textContent = (t.id === 'geban') ? '下番日' : '上番日';
+
     els.remarksField.classList.toggle('show', !!t.needsRemarks);
 
     if (!state.subjectDirty) els.subject.value = t.subject(f);
@@ -2679,8 +2653,7 @@
   }
 
   function updateSendHref() {
-    // 定刻上番は益田支店へ、休み希望は高畑へ、宛先欄の状態によらず固定で送る
-    var to = state.tplId === 'teiji' ? KYUMI_DEFAULT_TO : (state.tplId === 'kyumi' ? KYUMI_TO : els.to.value.trim());
+    var to = els.to.value.trim();
     var subject = encodeURIComponent(els.subject.value);
     var body = encodeURIComponent(els.body.value);
     els.sendBtn.href = 'mailto:' + encodeURIComponent(to) + '?subject=' + subject + '&body=' + body;
@@ -2726,7 +2699,6 @@
     var store = loadStore();
     els.site.value = store.site || '石見空港';
     els.to.value = store.to || 'masuda2021kigyokeibi@gmail.com';
-    if (!els.to.value) els.to.value = 'masuda2021kigyokeibi@gmail.com';
     els.when.value = toDateInputValue(new Date());
     names = (Array.isArray(store.names) && store.names.length)
       ? toNameObjects(store.names).slice(0, MAX_NAMES)
