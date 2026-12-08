@@ -1650,19 +1650,6 @@
       }
     },
     {
-      id: 'geban',
-      name: '下番報告',
-      desc: '勤務を終了し、周辺・資機材に異常なく下番',
-      status: { label: '下番報告', tone: 'ok' },
-      icon: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
-      needsRemarks: false,
-      subject: function (f) { return '【下番報告】' + f.site + ' ' + f.dateJp; },
-      body: function (f) {
-        return '本日' + f.dateJp + '、' + f.site + 'の勤務を終了し、下番いたしました。\n\n' +
-          '隊員：\n' + (f.names || '（未記入）');
-      }
-    },
-    {
       id: 'zangyo',
       name: '残業報告',
       desc: '開始〜終了時刻と内容を入れて残業を報告',
@@ -2699,7 +2686,7 @@
     els.statusPill.textContent = t.status.label;
     els.statusPill.className = 'status-pill ' + t.status.tone;
 
-    if (els.whenLabel) els.whenLabel.textContent = (t.id === 'geban') ? '下番日' : (t.id === 'zangyo' ? '勤務日' : '上番日');
+    if (els.whenLabel) els.whenLabel.textContent = (t.id === 'zangyo') ? '勤務日' : '上番日';
 
     els.remarksField.classList.toggle('show', !!t.needsRemarks);
     els.overtimeField.classList.toggle('show', !!t.needsOvertime);
