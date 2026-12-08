@@ -708,6 +708,12 @@
   #remarksField { display: none; }
   #remarksField.show { display: grid; }
 
+  #overtimeField { display: none; }
+  #overtimeField.show { display: grid; }
+  .ot-row { display: flex; align-items: center; gap: 8px; }
+  .ot-row input[type="time"] { flex: 1; }
+  .ot-hours { font-weight: 700; white-space: nowrap; }
+
   #prevOffDutyField { display: none; }
   #prevOffDutyField.show { display: grid; }
 
@@ -1545,6 +1551,17 @@
         <label for="remarksInput">特記事項</label>
         <textarea id="remarksInput" rows="3" placeholder="現場周辺の状況、異常内容などを記入"></textarea>
       </div>
+      <div class="field" id="overtimeField">
+        <label>残業時間</label>
+        <div class="ot-row">
+          <input id="otStartInput" type="time" aria-label="開始時刻" />
+          <span>〜</span>
+          <input id="otEndInput" type="time" aria-label="終了時刻" />
+          <span class="ot-hours" id="otHoursView"></span>
+        </div>
+        <label for="otContentInput">内容</label>
+        <input id="otContentInput" type="text" placeholder="例：キャンドゥ棚卸し、消防訓練" />
+      </div>
     </section>
 
     <section class="card" aria-labelledby="preview-heading">
@@ -1646,6 +1663,25 @@
       }
     },
     {
+      id: 'zangyo',
+      name: '残業報告',
+      desc: '開始〜終了時刻と内容を入れて残業を報告',
+      status: { label: '残業報告', tone: 'ok' },
+      icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      needsRemarks: false,
+      needsOvertime: true,
+      subject: function (f) { return '【残業報告】' + f.site + ' ' + f.dateJp; },
+      body: function (f) {
+        var timeLine = (f.otStart && f.otEnd)
+          ? '時間は' + f.dateMd + f.otStart + '〜' + f.otEnd + 'の' + f.otHours + 'Hです。'
+          : '時間は（未入力）です。';
+        return '残業報告します。\n' +
+          timeLine + '\n' +
+          '内容は' + (f.otContent || '（未記入）') + 'です。\n\n' +
+          '参加者：\n' + (f.namesPlain || '（未記入）');
+      }
+    },
+    {
       id: 'ijo',
       name: '特記事項・異常報告',
       desc: '上番時に確認した特記事項を報告',
@@ -1684,6 +1720,11 @@
     rosterAddSelect: document.getElementById('rosterAddSelect'),
     remarksField: document.getElementById('remarksField'),
     remarks: document.getElementById('remarksInput'),
+    overtimeField: document.getElementById('overtimeField'),
+    otStart: document.getElementById('otStartInput'),
+    otEnd: document.getElementById('otEndInput'),
+    otContent: document.getElementById('otContentInput'),
+    otHoursView: document.getElementById('otHoursView'),
     subject: document.getElementById('subjectInput'),
     body: document.getElementById('reportBody'),
     to: document.getElementById('toInput'),
@@ -1845,11 +1886,27 @@
       return line;
     }).join('\n\n');
     var siteVal = els.site.value.trim() || '（現場名未記入）';
+    var namesPlain = nameEntries.map(function (e, i) { return (i + 1) + '. 【' + e.nm + '】'; }).join('\n');
+    var otStart = els.otStart ? els.otStart.value : '';
+    var otEnd = els.otEnd ? els.otEnd.value : '';
+    var otHours = '';
+    if (otStart && otEnd) {
+      var sp = otStart.split(':'), ep = otEnd.split(':');
+      var mins = (Number(ep[0]) * 60 + Number(ep[1])) - (Number(sp[0]) * 60 + Number(sp[1]));
+      if (mins < 0) mins += 1440;
+      otHours = (mins / 60).toFixed(1);
+    }
     return {
       site: siteVal,
       names: namesStr,
+      namesPlain: namesPlain,
       remarks: els.remarks.value.trim(),
       dateJp: dateJp,
+      dateMd: (d.getMonth() + 1) + '月' + d.getDate() + '日',
+      otStart: otStart,
+      otEnd: otEnd,
+      otHours: otHours,
+      otContent: els.otContent ? els.otContent.value.trim() : '',
       prevOffDuty: (siteVal === '石見空港') ? els.prevOffDuty.value : ''
     };
   }
@@ -2642,9 +2699,11 @@
     els.statusPill.textContent = t.status.label;
     els.statusPill.className = 'status-pill ' + t.status.tone;
 
-    if (els.whenLabel) els.whenLabel.textContent = (t.id === 'geban') ? '下番日' : '上番日';
+    if (els.whenLabel) els.whenLabel.textContent = (t.id === 'geban') ? '下番日' : (t.id === 'zangyo' ? '勤務日' : '上番日');
 
     els.remarksField.classList.toggle('show', !!t.needsRemarks);
+    els.overtimeField.classList.toggle('show', !!t.needsOvertime);
+    if (els.otHoursView) els.otHoursView.textContent = (t.needsOvertime && f.otHours) ? '＝ ' + f.otHours + 'H' : '';
 
     if (!state.subjectDirty) els.subject.value = t.subject(f);
     if (!state.bodyDirty) els.body.value = t.body(f);
@@ -2718,7 +2777,7 @@
     tickClock();
     setInterval(tickClock, 30000);
 
-    [els.site, els.when, els.remarks, els.prevOffDuty].forEach(function (el) {
+    [els.site, els.when, els.remarks, els.prevOffDuty, els.otStart, els.otEnd, els.otContent].forEach(function (el) {
       el.addEventListener('input', function () { regenerate(); });
     });
 
