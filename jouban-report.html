@@ -2632,7 +2632,14 @@
     document.body.appendChild(script);
   }
 
+  function applyOtDefault() {
+    if (state.tplId === 'zangyo' && els.site.value === 'イオン益田店' && !els.otStart.value) {
+      els.otStart.value = '23:00';
+    }
+  }
+
   function applyTplMode() {
+    applyOtDefault();
     var isK = state.tplId === 'kyumi';
     els.kyumiPanel.classList.toggle('show', isK);
     els.normalSiteField.classList.toggle('kyumi-off', isK);
@@ -2785,15 +2792,16 @@
     els.site.addEventListener('change', function () {
       saveStore({ site: els.site.value });
       togglePrevOffDuty();
+      applyOtDefault();
       var roster = rosterToNames(els.site.value.trim());
       if (roster) {
         names = roster;
         renderNames();
-        regenerate();
         saveStore({ names: names });
       } else {
         updateRosterAddOptions();
       }
+      regenerate();
     });
 
     els.rosterAddSelect.addEventListener('change', function () {
